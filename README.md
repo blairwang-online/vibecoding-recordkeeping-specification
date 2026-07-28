@@ -1,46 +1,39 @@
 # Using AI on Assessments: Rules and Prompting Patterns
 
-This document sets out how you must document and conduct any use of AI (large
-language models such as Claude, ChatGPT, Google AI Mode, and similar tools) when
-AI assistance is permitted on an assessment. It has two parts: **Basic rules**
-(what you must do) and **Prompting patterns** (effective techniques you are
+This document specifies how to keep appropriate records of any use of generative AI (large
+language models such as Claude, ChatGPT, Google AI Mode, and similar tools). It has two parts: **Record-keeping rules** (_required:_ what you must do) and **Prompting patterns** (_recommended:_ effective techniques you are
 encouraged to use, each shown with real examples).
 
-Rules and patterns each carry a hard-coded ID (e.g. Rule B2, Pattern Y3) so they
-can be referred to precisely — for example, "your submission breaches Rule C4."
-
-## 1. Basic rules
-
-The rules fall into three themes, A to C.
+## 1. Record-keeping rules (required)
 
 ### A. Logging and records
 
-- **Rule A1: Keep a log of every AI session.** Store logs in a `vibe-coding/`
-  (or `ai-assistance/`) folder in your repository. Where a project has many
-  sessions, group them in a `vibe-coding-logs/` subfolder.
-    - _Generative AI use must be in a request-response conversation format, so
+- **Rule A1: Keep a log of every AI session, in Markdown format.** Store logs in an `ai-assistance/`
+  folder in your repository.
+    - Generative AI use must be in a request-response conversation format, so
       that every human-AI exchange can be captured. Do not use agentic tools
-      (e.g. Claude Code and similar) unless the tool logs every human-AI
+      (e.g., Claude Code) unless the tool can properly record every human-AI
       interaction to the same level of detail this conversation format would
-      have produced._
+      have produced.
 - **Rule A2: One log file per session, named by date.** Use the format
   `YYYY-MM-DD-toolname.md` (e.g. `2026-07-14-claude.md`). For a second session
   with the same tool on the same day, add a numeric suffix (e.g.
   `2026-07-06-claude-1.md`). Record which tool you used, and start a fresh,
   clearly named log whenever you switch tools.
-    - _If a conversation grows too long, start a new one. This keeps each
+    - If a conversation grows too long, start a new one. This keeps each
       session within the model's usable context window, beyond which recall and
-      reliability degrade (see Further reading: Liu et al., 2023)._
+      reliability degrade (see Further reading: Liu et al., 2023).
+    - Each log starts with a level-1 markdown heading (e.g., `# 2026-07-14 Conversation with Claude`), and then model information as a regular paragraph below it (e.g., `Opus 4.8 High`). Model information should be provided where available.
 - **Rule A3: Log every turn in full and in order.** Each log alternates between
   a "User request" section (what you typed) and an "LLM response" section (what
   the tool produced). Reproduce your prompts verbatim, including any code, data,
   error messages, or specifications you pasted in. Do not paraphrase or tidy up
   requests after the fact — the log must be a faithful record.
-    - _House rules (see Pattern X4) must be written into the conversation
+    - House rules, if used (cf. Pattern X4), must be written into the conversation
       itself. Avoid vendor-specific mechanisms such as `.cursorrules`,
-      `CLAUDE.md`, "skills," or MCP, so that your workflow stays portable and
-      adaptable to the needs of future employers, clients, customers, and
-      business partners, and to safeguard your digital sovereignty._
+      `CLAUDE.md`, `SKILL.md`, or MCP, so that your workflow habits remain portable and
+      adaptable to the needs of future clients, customers, employers, and
+      business partners; and to safeguard digital sovereignty.
 - **Rule A4: Log clarifying questions and your answers.** When the tool asks a
   question before proceeding, record both the question (Q:) and your answer (A:)
   so the reasoning behind each decision is traceable.
@@ -54,38 +47,27 @@ The rules fall into three themes, A to C.
   for bug/defect fixes, else `[refactor]` for changes that reduce technical debt
   with no user-facing change, else `[docs]` if only documentation changed, else
   `[chore]`.
-- **Rule B3: Attribute co-authorship.** Include a trailer in the commit body,
-  e.g. `Co-authored-by: Claude <noreply@anthropic.com>`, naming the tool that
+- **Rule B3: Attribute co-authorship.** Include a trailer in the commit body, naming the tool that
   assisted.
-    - _Rules B1 to B3 can be automated: add a standing instruction (see Pattern
+    - Examples:
+        - `Co-authored-by: Copilot <copilot@github.com>`
+        - `Co-authored-by: ChatGPT <chatgpt@openai.com>`
+        - `Co-authored-by: Claude <noreply@anthropic.com>`
+        - `Co-authored-by: Gemini <gemini@google.com>`
+    - Rules B1 to B3 can be automated: add a standing instruction (see Pattern
       X5) asking the tool to output a conforming commit message every round, and
       it will assemble the `[AI-assisted]` title, the type tag, and the
       `Co-authored-by` trailer for you to paste. Example:
       [`qdvc-checklists-android` UR#1](https://github.com/qdvc-apps/qdvc-checklists-android/blob/3f311cbe3cd14527bbc27fde83048db106d0b91f/vibe-coding/2026-07-25-claude.md#1-user-request),
       where the standing order produces `[AI-assisted] [feat] ...` with the
-      co-authorship trailer in the same turn._
+      co-authorship trailer in the same turn.
 - **Rule B4: Record each commit hash in the log, and keep the two aligned.**
   After committing a session's work, note the hash in the chat log verbatim as
   _Committed as `<hash>`_. No permalink is needed — the recorded hash is enough
   to line each logged session up with the corresponding commit in your history,
   and the sequence of logged sessions should match the sequence of commits.
 
-### C. Verification, integrity, and accountability
-
-- **Rule C1: Test and confirm behaviour before accepting it.** Run the code,
-  reproduce the claimed result, and confirm the output matches what was
-  requested before you build on it or submit it.
-- **Rule C2: Be able to reproduce and defend your process.** Your log plus your
-  commit history should let an examiner follow how the work was produced. Be
-  prepared to explain any turn on request.
-- **Rule C3: Protect confidential and personal data.** Do not paste secrets,
-  credentials, another person's private data, or restricted material into an AI
-  tool. Check what may be shared before pasting an assessment brief.
-- **Rule C4: Keep the work your own.** AI may assist your thinking, but the
-  submitted understanding, judgement, and decisions must be yours. Do not
-  present AI output as your own unaided work where unaided work is required.
-
-## 2. Prompting patterns
+## 2. Prompting patterns (recommended)
 
 These techniques are drawn from real, well-documented AI-assisted development.
 They fall into three themes, X to Z. Each pattern carries a hard-coded ID (e.g.
@@ -147,22 +129,22 @@ request" (UR) turn.
 ## 3. Further reading
 
 - Brown, T. B., Mann, B., Ryder, N., Subbiah, M., Kaplan, J., Dhariwal, P., Neelakantan, A., Shyam, P., Sastry, G., Askell, A., Agarwal, S., Herbert-Voss, A., Krueger, G., Henighan, T., Child, R., Ramesh, A., Ziegler, D. M., Wu, J., Winter, C., … Amodei, D. (2020). Language models are few-shot learners. _Advances in Neural Information Processing Systems, 33_, 1877–1901. doi:[10.48550/arXiv.2005.14165](https://doi.org/10.48550/arXiv.2005.14165)
-    - Supports the Worked Example pattern (X2). Establishes in-context ("few-shot") learning: supplying a handful of input-output examples in the prompt steers the model's behaviour without retraining.
+    - Relates to the Worked Example pattern (X2). Establishes in-context ("few-shot") learning: supplying a handful of input-output examples in the prompt steers the model's behaviour without retraining.
 - Khot, T., Trivedi, H., Finlayson, M., Fu, Y., Richardson, K., Clark, P., & Sabharwal, A. (2022). _Decomposed prompting: A modular approach for solving complex tasks_. doi:[10.48550/arXiv.2210.02406](https://doi.org/10.48550/arXiv.2210.02406)
-    - Supports the decomposition patterns (Y1, Y2, X6). Breaks a complex task into modular sub-tasks handled separately, improving reliability over a single monolithic request.
+    - Relates to the decomposition patterns (Y1, Y2, X6). Breaks a complex task into modular sub-tasks handled separately, improving reliability over a single monolithic request.
 - Kuhn, L., Gal, Y., & Farquhar, S. (2022). _CLAM: Selective clarification for ambiguous questions with generative language models_. doi:[10.48550/arXiv.2212.07769](https://doi.org/10.48550/arXiv.2212.07769)
-    - Supports the Clarify-First Mandate (Y7). Shows models often answer ambiguous questions without seeking clarification, and that prompting them to detect ambiguity and ask first improves accuracy.
+    - Relates to the Clarify-First Mandate (Y7). Shows models often answer ambiguous questions without seeking clarification, and that prompting them to detect ambiguity and ask first improves accuracy.
 - Lewis, P., Perez, E., Piktus, A., Petroni, F., Karpukhin, V., Goyal, N., Küttler, H., Lewis, M., Yih, W., Rocktäschel, T., Riedel, S., & Kiela, D. (2020). Retrieval-augmented generation for knowledge-intensive NLP tasks. _Advances in Neural Information Processing Systems, 33_, 9459–9474. doi:[10.48550/arXiv.2005.11401](https://doi.org/10.48550/arXiv.2005.11401)
-    - Supports the Consult-the-Source pattern (X7), by analogy. Grounding generation in retrieved source passages improves factual accuracy — the system-level equivalent of pasting an authoritative source into the prompt.
+    - Relates to the Consult-the-Source pattern (X7), by analogy. Grounding generation in retrieved source passages improves factual accuracy — the system-level equivalent of pasting an authoritative source into the prompt.
 - Liu, N. F., Lin, K., Hewitt, J., Paranjape, A., Bevilacqua, M., Petroni, F., & Liang, P. (2024). Lost in the middle: How language models use long contexts. _Transactions of the Association for Computational Linguistics, 12_, 157–173. doi:[10.1162/tacl_a_00638](https://doi.org/10.1162/tacl_a_00638)
-    - Supports the context-window guidance (Rule A2). Documents a U-shaped performance curve where models use information at the start and end of a long context far better than material in the middle, motivating shorter, fresher conversations.
+    - Relates to the context-window guidance (Rule A2). Documents a U-shaped performance curve where models use information at the start and end of a long context far better than material in the middle, motivating shorter, fresher conversations.
 - Madaan, A., Tandon, N., Gupta, P., Hallinan, S., Gao, L., Wiegreffe, S., Alon, U., Dziri, N., Prabhumoye, S., Yang, Y., Gupta, S., Majumder, B. P., Hermann, K., Welleck, S., Yazdanbakhsh, A., & Clark, P. (2023). Self-refine: Iterative refinement with self-feedback. _Advances in Neural Information Processing Systems, 36_, 46534–46594. doi:[10.48550/arXiv.2303.17651](https://doi.org/10.48550/arXiv.2303.17651)
-    - Supports the Iterative Nudge and Correction-With-Feedback patterns (Z6, Z7). A generate-critique-refine loop yields better outputs than one-shot generation, including for code.
+    - Relates to the Iterative Nudge and Correction-With-Feedback patterns (Z6, Z7). A generate-critique-refine loop yields better outputs than one-shot generation, including for code.
 - Shuster, K., Poff, S., Chen, M., Kiela, D., & Weston, J. (2021). Retrieval augmentation reduces hallucination in conversation. In _Findings of the Association for Computational Linguistics: EMNLP 2021_ (pp. 3784–3803). Association for Computational Linguistics. doi:[10.18653/v1/2021.findings-emnlp.320](https://doi.org/10.18653/v1/2021.findings-emnlp.320)
-    - Supports the Consult-the-Source pattern (X7). Provides further evidence that retrieval grounding reduces hallucination, reinforcing the value of directing the tool to a named source.
+    - Relates to the Consult-the-Source pattern (X7). Provides further evidence that retrieval grounding reduces hallucination, reinforcing the value of directing the tool to a named source.
 - Wu, J. J. (2023). _Large language models should ask clarifying questions to increase confidence in generated code_. doi:[10.48550/arXiv.2308.13507](https://doi.org/10.48550/arXiv.2308.13507)
-    - Supports the Clarify-First Mandate (Y7), and is the closest match to this course's setting. Argues that, like senior engineers, code-generating models should ask probing questions before producing final code.
+    - Relates to the Clarify-First Mandate (Y7), and is the closest match to this course's setting. Argues that, like senior engineers, code-generating models should ask probing questions before producing final code.
 - Zhang, M. J. Q., Knox, W. B., & Choi, E. (2024). _Modeling future conversation turns to teach LLMs to ask clarifying questions_. doi:[10.48550/arXiv.2410.13788](https://doi.org/10.48550/arXiv.2410.13788)
-    - Supports the Clarify-First Mandate (Y7). Trains models to ask clarifying questions by evaluating responses against their expected outcomes in later turns, rather than presupposing one interpretation.
+    - Relates to the Clarify-First Mandate (Y7). Trains models to ask clarifying questions by evaluating responses against their expected outcomes in later turns, rather than presupposing one interpretation.
 - Zhou, D., Schärli, N., Hou, L., Wei, J., Scales, N., Wang, X., Schuurmans, D., Cui, C., Bousquet, O., Le, Q., & Chi, E. (2022). _Least-to-most prompting enables complex reasoning in large language models_. doi:[10.48550/arXiv.2205.10625](https://doi.org/10.48550/arXiv.2205.10625)
-    - Supports the decomposition patterns (Y1, Y2, X6). Decomposing a problem into simpler sub-problems solved in sequence generalises to harder problems than one-shot prompting.
+    - Relates to the decomposition patterns (Y1, Y2, X6). Decomposing a problem into simpler sub-problems solved in sequence generalises to harder problems than one-shot prompting.
