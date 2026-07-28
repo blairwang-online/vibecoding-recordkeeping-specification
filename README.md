@@ -6,9 +6,9 @@ encouraged to use, each shown with real examples).
 
 ## 1. Record-keeping rules (required)
 
-### A. Logging and records
+### A. Chat logs
 
-- **Rule A1: Keep a log of every AI session, in Markdown format.** Store logs in an `ai-assistance/`
+- **Rule A1: Keep a chat log of every AI session, in Markdown format.** Store chat logs in the `ai-assistance/`
   folder in your repository.
     - Generative AI use must be in a request-response conversation format, so
       that every human-AI exchange can be captured. Do not use agentic tools
@@ -19,16 +19,14 @@ encouraged to use, each shown with real examples).
   `YYYY-MM-DD-toolname.md` (e.g. `2026-07-14-claude.md`). For a second session
   with the same tool on the same day, add a numeric suffix (e.g.
   `2026-07-06-claude-1.md`). Record which tool you used, and start a fresh,
-  clearly named log whenever you switch tools.
+  clearly named chat log whenever you switch tools.
     - If a conversation grows too long, start a new one. This keeps each
       session within the model's usable context window, beyond which recall and
-      reliability degrade (see Further reading: Liu et al., 2023).
-    - Each log starts with a level-1 markdown heading (e.g., `# 2026-07-14 Conversation with Claude`), and then model information as a regular paragraph below it (e.g., `Opus 4.8 High`). Model information should be provided where available.
-- **Rule A3: Log every turn in full and in order.** Each log alternates between
-  a "User request" section (what you typed) and an "LLM response" section (what
-  the tool produced). Reproduce your prompts verbatim, including any code, data,
-  error messages, or specifications you pasted in. Do not paraphrase or tidy up
-  requests after the fact — the log must be a faithful record.
+      reliability degrade (see further reading: Liu et al., 2024).
+    - Each chat log starts with a level-1 markdown heading (e.g., `# 2026-07-14 Conversation with Claude`), and then model information as a regular paragraph below it (e.g., `Opus 4.8 High`). Model information should be provided where available.
+- **Rule A3: Log every turn in full and in order.** Each chat log alternates between
+  a level-2 "User request" subheading (e.g., `## 1. User request`) and a level-2 "LLM response" subheading (e.g., `## 2. LLM response`). Enumerate the subheadings by incrementing integer value for the full run of that particular chat log file. Under each subheading, reproduce your prompts and LLM responses verbatim, including any extra materials that you pasted in. Do not paraphrase wording or fix misspelt text after the fact — the chat log must be a faithful record.
+    - If the LLM response includes level-2 headings, it is permitted to change them to level-3 headings. It is also permitted to then perform similar cascading level changes for subsequent levels thereafter (i.e., level-3 headings then become level-4 headings), or transform to standard bold text (`**like this**`).
     - House rules, if used (cf. Pattern X4), must be written into the conversation
       itself. Avoid vendor-specific mechanisms such as `.cursorrules`,
       `CLAUDE.md`, `SKILL.md`, or MCP, so that your workflow habits remain portable and
@@ -40,7 +38,7 @@ encouraged to use, each shown with real examples).
 
 ### B. Version control and attribution
 
-- **Rule B1: Tag every AI-assisted commit.** The commit title must begin with
+- **Rule B1: Tag every AI-assisted commit.** The commit title begins with
   `[AI-assisted]`, followed by a single space and a type tag (see Rule B2).
 - **Rule B2: Use a consistent commit-type tag.** After `[AI-assisted]`, choose
   the first that applies: `[feat]` if new features are introduced, else `[fix]`
@@ -63,9 +61,7 @@ encouraged to use, each shown with real examples).
       co-authorship trailer in the same turn.
 - **Rule B4: Record each commit hash in the log, and keep the two aligned.**
   After committing a session's work, note the hash in the chat log verbatim as
-  _Committed as `<hash>`_. No permalink is needed — the recorded hash is enough
-  to line each logged session up with the corresponding commit in your history,
-  and the sequence of logged sessions should match the sequence of commits.
+  _Committed as `<commit-hash>`_. This line may be committed as a separate non-AI-assisted commit, or as part of the next AI-assisted commit.
 
 ## 2. Prompting patterns (recommended)
 
