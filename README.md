@@ -146,39 +146,23 @@ request" (UR) turn.
 
 ## 3. Further reading
 
-The patterns above are practitioner conventions, but several map onto techniques
-studied in the research literature. These references are provided for background;
-peer-reviewed venues are preferred, with arXiv preprints where that is the
-primary source. Note that most of this work evaluates automated benchmark
-performance rather than human-in-the-loop student workflows, so the connection to
-this course is by analogy.
-
-- Worked Example (Pattern X2) — few-shot / in-context learning: Brown, T. et al.
-  (2020), "Language Models are Few-Shot Learners," _Advances in Neural
-  Information Processing Systems_ 33. arXiv:2005.14165.
-- Clarify-First Mandate (Pattern Y7) — asking clarifying questions before
-  generating code: Wu, J. (2023), "Large Language Models Should Ask Clarifying
-  Questions to Increase Confidence in Generated Code." arXiv:2308.13507. See also
-  Kuhn, L., Gal, Y. & Farquhar, S. (2022), "CLAM: Selective Clarification for
-  Ambiguous Questions with Generative Language Models" (arXiv:2212.07769), and
-  Zhang, M. J. Q., Knox, W. B. & Choi, E. (2024), "Modeling Future Conversation
-  Turns to Teach LLMs to Ask Clarifying Questions" (arXiv:2410.13788).
-- Iterative Nudge and Correction-With-Feedback (Patterns Z6, Z7) — generate,
-  critique, refine loops: Madaan, A. et al. (2023), "Self-Refine: Iterative
-  Refinement with Self-Feedback," _Advances in Neural Information Processing
-  Systems_ 36. arXiv:2303.17651.
-- One Knob at a Time, Enumerated Change List, and Name-Before-Build (Patterns Y1,
-  Y2, X6) — problem decomposition: Zhou, D. et al. (2022), "Least-to-Most
-  Prompting Enables Complex Reasoning in Large Language Models" (arXiv:2205.10625);
-  Khot, T. et al. (2022), "Decomposed Prompting: A Modular Approach for Solving
-  Complex Tasks" (arXiv:2210.02406).
-- Consult-the-Source (Pattern X7) — grounding generation in retrieved source
-  material (an indirect, system-level analogue): Lewis, P. et al. (2020),
-  "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks," _Advances
-  in Neural Information Processing Systems_ 33. arXiv:2005.11401; Shuster, K. et
-  al. (2021), "Retrieval Augmentation Reduces Hallucination in Conversation,"
-  _Findings of the ACL: EMNLP 2021_. arXiv:2104.07567.
-- Context-window management (Rule A2) — degradation as context grows: Liu, N. F.
-  et al. (2023), "Lost in the Middle: How Language Models Use Long Contexts,"
-  _Transactions of the Association for Computational Linguistics_ (2024).
-  arXiv:2307.03172.
+- Brown, T. B., Mann, B., Ryder, N., Subbiah, M., Kaplan, J., Dhariwal, P., Neelakantan, A., Shyam, P., Sastry, G., Askell, A., Agarwal, S., Herbert-Voss, A., Krueger, G., Henighan, T., Child, R., Ramesh, A., Ziegler, D. M., Wu, J., Winter, C., … Amodei, D. (2020). Language models are few-shot learners. _Advances in Neural Information Processing Systems, 33_, 1877–1901. doi:[10.48550/arXiv.2005.14165](https://doi.org/10.48550/arXiv.2005.14165)
+    - Supports the Worked Example pattern (X2). Establishes in-context ("few-shot") learning: supplying a handful of input-output examples in the prompt steers the model's behaviour without retraining.
+- Khot, T., Trivedi, H., Finlayson, M., Fu, Y., Richardson, K., Clark, P., & Sabharwal, A. (2022). _Decomposed prompting: A modular approach for solving complex tasks_. doi:[10.48550/arXiv.2210.02406](https://doi.org/10.48550/arXiv.2210.02406)
+    - Supports the decomposition patterns (Y1, Y2, X6). Breaks a complex task into modular sub-tasks handled separately, improving reliability over a single monolithic request.
+- Kuhn, L., Gal, Y., & Farquhar, S. (2022). _CLAM: Selective clarification for ambiguous questions with generative language models_. doi:[10.48550/arXiv.2212.07769](https://doi.org/10.48550/arXiv.2212.07769)
+    - Supports the Clarify-First Mandate (Y7). Shows models often answer ambiguous questions without seeking clarification, and that prompting them to detect ambiguity and ask first improves accuracy.
+- Lewis, P., Perez, E., Piktus, A., Petroni, F., Karpukhin, V., Goyal, N., Küttler, H., Lewis, M., Yih, W., Rocktäschel, T., Riedel, S., & Kiela, D. (2020). Retrieval-augmented generation for knowledge-intensive NLP tasks. _Advances in Neural Information Processing Systems, 33_, 9459–9474. doi:[10.48550/arXiv.2005.11401](https://doi.org/10.48550/arXiv.2005.11401)
+    - Supports the Consult-the-Source pattern (X7), by analogy. Grounding generation in retrieved source passages improves factual accuracy — the system-level equivalent of pasting an authoritative source into the prompt.
+- Liu, N. F., Lin, K., Hewitt, J., Paranjape, A., Bevilacqua, M., Petroni, F., & Liang, P. (2024). Lost in the middle: How language models use long contexts. _Transactions of the Association for Computational Linguistics, 12_, 157–173. doi:[10.1162/tacl_a_00638](https://doi.org/10.1162/tacl_a_00638)
+    - Supports the context-window guidance (Rule A2). Documents a U-shaped performance curve where models use information at the start and end of a long context far better than material in the middle, motivating shorter, fresher conversations.
+- Madaan, A., Tandon, N., Gupta, P., Hallinan, S., Gao, L., Wiegreffe, S., Alon, U., Dziri, N., Prabhumoye, S., Yang, Y., Gupta, S., Majumder, B. P., Hermann, K., Welleck, S., Yazdanbakhsh, A., & Clark, P. (2023). Self-refine: Iterative refinement with self-feedback. _Advances in Neural Information Processing Systems, 36_, 46534–46594. doi:[10.48550/arXiv.2303.17651](https://doi.org/10.48550/arXiv.2303.17651)
+    - Supports the Iterative Nudge and Correction-With-Feedback patterns (Z6, Z7). A generate-critique-refine loop yields better outputs than one-shot generation, including for code.
+- Shuster, K., Poff, S., Chen, M., Kiela, D., & Weston, J. (2021). Retrieval augmentation reduces hallucination in conversation. In _Findings of the Association for Computational Linguistics: EMNLP 2021_ (pp. 3784–3803). Association for Computational Linguistics. doi:[10.18653/v1/2021.findings-emnlp.320](https://doi.org/10.18653/v1/2021.findings-emnlp.320)
+    - Supports the Consult-the-Source pattern (X7). Provides further evidence that retrieval grounding reduces hallucination, reinforcing the value of directing the tool to a named source.
+- Wu, J. J. (2023). _Large language models should ask clarifying questions to increase confidence in generated code_. doi:[10.48550/arXiv.2308.13507](https://doi.org/10.48550/arXiv.2308.13507)
+    - Supports the Clarify-First Mandate (Y7), and is the closest match to this course's setting. Argues that, like senior engineers, code-generating models should ask probing questions before producing final code.
+- Zhang, M. J. Q., Knox, W. B., & Choi, E. (2024). _Modeling future conversation turns to teach LLMs to ask clarifying questions_. doi:[10.48550/arXiv.2410.13788](https://doi.org/10.48550/arXiv.2410.13788)
+    - Supports the Clarify-First Mandate (Y7). Trains models to ask clarifying questions by evaluating responses against their expected outcomes in later turns, rather than presupposing one interpretation.
+- Zhou, D., Schärli, N., Hou, L., Wei, J., Scales, N., Wang, X., Schuurmans, D., Cui, C., Bousquet, O., Le, Q., & Chi, E. (2022). _Least-to-most prompting enables complex reasoning in large language models_. doi:[10.48550/arXiv.2205.10625](https://doi.org/10.48550/arXiv.2205.10625)
+    - Supports the decomposition patterns (Y1, Y2, X6). Decomposing a problem into simpler sub-problems solved in sequence generalises to harder problems than one-shot prompting.
