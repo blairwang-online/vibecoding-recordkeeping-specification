@@ -6,8 +6,6 @@ encouraged to use, each shown with real examples).
 
 This document is largely derived from formative work done on the [qdvc-apps](https://github.com/qdvc-apps/) projects - and the document itself will make reference to some of those projects (prefaced with `qdvc-`). Because of the formative nature of that work, the execution of the rules and patterns is usually incomplete and certainly not perfect. Where there is a discrepency between the QDVC implementation and the specifications here, the specifications here are authoritative.
 
-TODO: UR.15 --> UR.15
-
 ## 1. Record-keeping rules (required)
 
 ### A. Chat logs
