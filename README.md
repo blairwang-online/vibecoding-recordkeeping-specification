@@ -12,7 +12,7 @@ This document is largely derived from formative work done on the [qdvc-apps](htt
 
 - **Rule A1: Keep a chat log of every AI session, in Markdown format.** Store chat logs in the `ai-assistance-logs/`
   folder in your repository.
-    - Alternative names like `ai-assistance/` and `vibe-coding-logs/` are also permitted.
+    - Alternative names like `ai-assistance/`, `vibe-coding/`, and `vibe-coding-logs/` are also permitted.
     - Generative AI use must be in a request-response conversation format, so
       that every human-AI exchange can be captured. Do not use agentic tools
       (e.g., Claude Code) unless the tool can properly record every human-AI
