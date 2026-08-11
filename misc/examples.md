@@ -1,5 +1,12 @@
 # Examples
 
+## Documentation
+
+Now please create:
+
+- `README.md`, a very simple and brief cover page for GitHub, intended as a quick overview for users.
+- `MAINTENANCE.md`, a detailed manual for a human or AI worker who needs to maintain this codebase and understand its technical design and architecture.
+
 ## Standing order
 
 If any of the above is not clear, then ensure that you clarify with me before proceeding.
